@@ -3,11 +3,15 @@ from __future__ import unicode_literals
 from django.db import models
 from six import with_metaclass
 from django.utils.translation import gettext_lazy as _
-from django.utils.encoding import smart_text
 
 from . import Geoposition
 from .forms import GeopositionField as GeopositionFormField
 
+# Try import replacement for smart_text
+try:
+    from django.utils.encoding import smart_text
+except ImportError:
+    from django.utils.encoding import smart_str as smart_text
 
 class GeopositionField(models.Field):
     description = _("A geoposition (latitude and longitude)")
